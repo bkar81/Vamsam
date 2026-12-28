@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vamsam – family tree</title>
+<meta id="vp" name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="description" content="Vamsam is a private, offline family tree app by BYK.">
+<meta name="author" content="BYK">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<!-- Vamsam. Copyright BYK. All Rights Reserved. Permission requests: bkar.dev@gmail.com -->
+<style id="fonts">/*FONTS*/</style>
+<style>:root{--head:#0B4A46;--bg:#EEF3F1;--ink:#12302D}
+/*CSS*/</style>
+</head>
+<body>
+<header id="head">
+<svg class="logo" viewBox="0 0 38 38" aria-hidden="true"><!--LOGO--></svg><div class="brand">Vamsam</div>
+<button class="hb" id="fam" data-act="fams" aria-label="Families"><span>My family</span><!--DOWN--></button>
+<div class="find" role="search"><!--SEARCH--><input id="q" type="search" autocomplete="off" placeholder="Search name, place, phone or work" aria-label="Search the family"><button class="phone" data-act="findX" aria-label="Close search" style="position:absolute;right:.4rem;top:.5rem;color:#fff;width:2.8rem;height:2.8rem"><!--X--></button><div id="found" hidden></div></div>
+<div style="margin-left:auto" class="desk"></div>
+<button class="hb phone" data-act="find" aria-label="Search"><!--SEARCH--></button>
+<button class="hb" id="undo" data-act="undo" aria-label="Undo"><!--UNDO--></button>
+<button class="hb desk" id="redo" data-act="redo" aria-label="Redo"><!--REDO--></button>
+<button class="hb" data-act="export" aria-label="Export"><!--OUT--><span class="desk">Export</span></button>
+<button class="hb prim desk" data-act="addNew">Add person</button>
+</header>
+<div id="body">
+<nav id="nav" aria-label="Main"><!--NAV--></nav>
+<main id="main">
+<div id="tree" hidden>
+<div id="cv"></div>
+<div id="outline" hidden style="position:absolute;inset:0;overflow:auto;padding:4.300rem .8rem 1rem;background:var(--bg)"></div>
+<div class="float" style="left:.9rem;top:.8rem"><button class="fb" data-act="view" aria-label="Choose view"><span id="viewName">Full family</span><!--DOWN--></button></div>
+<div id="ban"></div>
+<div class="float" id="zoom" style="left:.9rem;bottom:.9rem"><div class="grp"><button class="fb desk" data-act="zout" aria-label="Zoom out">−</button><button class="fb desk" data-act="z1" id="zp" aria-label="Zoom to 100%">100%</button><button class="fb desk" data-act="zin" aria-label="Zoom in">+</button><button class="fb" data-act="fit">Fit</button></div></div>
+<button class="phone float" data-act="addNew" aria-label="Add person" style="right:1rem;bottom:1rem;width:3.700rem;height:3.700rem;border-radius:1.100rem;background:var(--btn);color:var(--btnT);justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.28)"><!--PLUS--></button>
+<div id="mini" hidden></div>
+</div>
+<div id="hello" hidden><div class="in3"><svg class="big" viewBox="0 0 38 38" aria-hidden="true" style="background:#0B4A46;border-radius:24%"><!--LOGO--></svg><h1>Vamsam</h1><p style="font-size:1.1rem">Your family, generation by generation. Everything stays on this device.</p><button class="b p wide" data-act="newFam">Start my family tree</button><button class="b wide" data-act="import">Open a file (backup, FamilyTree.json, CSV, GEDCOM)</button><button class="b wide" data-act="sample">Look at a sample family</button></div></div>
+<div id="page" hidden></div>
+</main>
+<aside id="side" hidden aria-label="Chosen person"></aside>
+</div>
+<div id="layers"></div><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
