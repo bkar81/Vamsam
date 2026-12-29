@@ -1,6 +1,6 @@
 'use strict';
 /* Vamsam - family tree app. (c) BYK. All Rights Reserved. */
-const VERSION='1.4.0';
+const VERSION='1.4.1';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(p='p')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -13,7 +13,7 @@ const MONTH=['January','February','March','April','May','June','July','August','
 /* ---------- details a person can have ---------- */
 const FIELDS=[
  ['photo','Photo','Basic'],['name','Name','Basic'],['tamil','Name in local language','Basic'],['nick','Nickname','Basic'],['maiden','Maiden name','Basic'],
- ['gender','Gender','Basic'],['years','Life years','Basic'],['born','Born','Life'],['died','Departed','Life'],['btime','Time of birth','Life'],['bplace','Birth place','Life'],['age','Age','Life'],
+ ['gender','Gender','Basic'],['years','Life years','Basic'],['born','Born','Life'],['btime','Time of birth','Life'],['died','Departed','Life'],['bplace','Birth place','Life'],['age','Age','Life'],
  ['dplace','Departed at','Life'],['anniv','Anniversary','Life'],['wplace','Wedding place','Life'],
  ['star','Star','Tradition'],['rasi','Rasi','Tradition'],['tithi','Tithi','Tradition'],['goth','Gothram','Tradition'],['sharma','Sharma','Tradition'],['kula','Kuladeivam','Tradition'],['native','Native place','Tradition'],
  ['lives','Lives in','Contact'],['phone','Phone','Contact'],['phone2','WhatsApp','Contact'],['email','Email','Contact'],['addr','Address','Contact'],
