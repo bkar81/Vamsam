@@ -1,3 +1,5 @@
+<img src="source/logo/full.webp" width="260" alt="Vamsam Family Tree">
+
 # Vamsam · வம்சம்
 
 A private family tree app that works fully offline. One HTML file, no account, no ads, no tracking. By **BYK**.
@@ -18,7 +20,7 @@ A private family tree app that works fully offline. One HTML file, no account, n
 1. Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`. On a free GitHub plan the repo must be public.
 2. Open the page link in Chrome and choose **Install app** or **Add to Home screen**.
 
-The app needs only these files: `index.html`, `manifest.json`, `sw.js`, `icon.svg` and the three PNG icons.
+The app needs only these files: `index.html`, `manifest.json`, `sw.js`, and the PNG icons beside them.
 
 **Never upload your real family file here.** Your family lives only on your device and in your own backup files. Everyone in `sample data` is made up.
 
