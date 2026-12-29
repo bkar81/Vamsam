@@ -55,3 +55,4 @@ a.b{text-decoration:none}
 .qcb{max-width:12rem}.qcn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.float .fb{max-width:calc(50vw - 1.2rem)}#viewName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:900px){.float .fb{max-width:16rem}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hello img.big{width:min(21rem,76vw,46vh);height:auto}
+#upd{flex:none;display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem .45rem 1rem;background:var(--soft);color:var(--ink);border-bottom:1px solid var(--edge)}#upd .b{min-height:2.6rem}.ux{width:2.75rem;height:2.6rem;display:grid;place-items:center}

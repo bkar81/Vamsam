@@ -19,13 +19,14 @@ h=open(S+'index.tpl.html').read()
 for k,v in {'/*FONTS*/':fc,'/*CSS*/':open(S+'style.css').read(),'<!--DOWN-->':ic('down'),'<!--SEARCH-->':ic('search'),'<!--X-->':ic('x'),'<!--UNDO-->':ic('undo'),'<!--REDO-->':ic('redo'),'<!--OUT-->':ic('out'),'<!--PLUS-->':ic('plus'),'<!--NAV-->':nav}.items(): h=h.replace(k,v)
 assert '</script' not in js
 h=h.replace('/*JS*/',lambda m:js) if False else h.split('/*JS*/')[0]+js+h.split('/*JS*/')[1]
+h=h.replace('<!--V-->',re.search(r"VERSION='([\d.]+)'",js)[1])
 open(R+'index.html','w').write(h);print(len(h)//1024,'KB')
 v=re.search(r"VERSION='([\d.]+)'",js)[1]
-json.dump({"name":"Vamsam – family tree","short_name":"Vamsam","description":"A private, offline family tree by BYK","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#FFFFFF","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(R+'manifest.json','w'),ensure_ascii=False,indent=1)
+json.dump({"name":"Vamsam – family tree","short_name":"Vamsam","description":"A private, offline family tree by BYK","id":"./","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#FFFFFF","icons":[{"src":"icon-192.png?v="+v,"sizes":"192x192","type":"image/png"},{"src":"icon-512.png?v="+v,"sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png?v="+v,"sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(R+'manifest.json','w'),ensure_ascii=False,indent=1)
 open(R+'sw.js','w').write(f"""/* Vamsam. (c) BYK. All Rights Reserved. Change V with every release. */
 const V='vamsam-{v}-{abs(hash(h))%10**8 if False else __import__('hashlib').md5(h.encode()).hexdigest()[:8]}';
 const FILES=['./','index.html','manifest.json','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','icon-maskable-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(f+'?v='+V,{{cache:'reload'}}).then(r=>{{if(!r.ok)throw new Error(f);return c.put(f,r);}})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vamsam-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).catch(()=>e.request.mode==='navigate'?caches.match('index.html'):Response.error())));}});
 """)
