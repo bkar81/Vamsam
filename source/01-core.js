@@ -1,6 +1,6 @@
 'use strict';
 /* Vamsam - family tree app. (c) BYK. All Rights Reserved. */
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(p='p')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -45,7 +45,7 @@ const THEMES={
 const LOOK={theme:'Banyan',card:PRESETS.Standard.card,tip:PRESETS.Standard.tip,shape:'soft',layout:'auto',cols:'auto',width:270,font:14,photo:66,photoShape:'circle',border:1.5,shadow:true,labels:true,
  garland:true,grey:true,gender:true,face:true,line:'round',lineW:2,rel:'always',chip:true,dir:'v',gapSib:28,gapFam:56,gapRow:26,bg:'dots',date:'D MMM YYYY',order:'auto',minimap:true,tooltip:true,colors:{}};
 const TRAD=new Set(['star','rasi','tithi','goth','sharma','kula']);
-const DEVICE={cc:'91',text:100,pageZoom:false,pin:null,privAlways:false,remind:true,lastBackup:0,edits:0,presets:{},looks:{}};
+const DEVICE={cc:'91',text:100,pageZoom:false,pin:null,privAlways:false,remind:true,lastBackup:0,edits:0,presets:{},looks:{},custom:null,hidePre:[]};
 
 const S={doc:null,trees:[],look:clone(LOOK),dev:clone(DEVICE),thumbs:{},tab:'tree',sel:null,hits:[],undo:[],redo:[],cacheKey:0,c:{}};
 const P=id=>id?S.doc.people[id]:undefined;

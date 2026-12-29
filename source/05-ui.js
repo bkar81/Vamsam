@@ -31,18 +31,20 @@ function pickPerson(title,{filter=()=>true,none,create,cur}={}){return new Promi
 
 /* ---------- tree screen ---------- */
 const V={x:0,y:0,k:1,sc:null,path:null};
-function paint(keep=true){const cv=$('#cv');if(!cv)return;const v=S.doc.view,empty=!all().length;$('#hello').hidden=!empty;$('#tree').hidden=S.tab!=='tree';if(S.tab!=='tree'||empty)return;
+function paint(keep=true){const cv=$('#cv');if(!cv)return;const v=S.doc.view,empty=!all().length;qcName();$('#hello').hidden=!empty;$('#tree').hidden=S.tab!=='tree';if(S.tab!=='tree'||empty)return;
  $('#viewName').textContent=viewName();const list=v.mode==='list';$('#outline').hidden=!list;cv.hidden=list;$('#zoom').hidden=list;if(list){$('#mini').hidden=true;$('#outline').innerHTML=outline();banners();return;}
- const old=V.sc,anchor=keep&&old&&(old.N[S.sel]?S.sel:null),op=anchor&&old.N[anchor];const sc=V.sc=makeScene({view:v,look:S.look,sel:S.sel,hits:S.hits,live:true,path:V.path});const t=sc.t;
+ const old=V.sc,anchor=keep&&old&&(old.N[S.sel]?S.sel:midCard(old)),op=anchor&&old.N[anchor];const sc=V.sc=makeScene({view:v,look:S.look,sel:S.sel,hits:S.hits,live:true,path:V.path});const t=sc.t;
  if(op&&sc.N[anchor]){V.x+=(op.x-sc.N[anchor].x)*V.k;V.y+=(op.y-sc.N[anchor].y)*V.k;}
  cv.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" style="background:${t.cv}" role="group" aria-label="Family tree"><defs>${bgPattern(S.look.bg,t)}</defs>${S.look.bg!=='plain'?'<rect id="bgr" width="100%" height="100%" fill="url(#bgp)"/>':''}<g id="world">${sc.body}</g></svg>`;
  if(!keep||!old){fit();if(!desk()&&V.k<.42){const r=P(v.root)&&v.mode!=='full'?v.root:mainRoot();if(sc.N[r]&&v.mode!=='fan'){goTo(r,.62);V.y=80-sc.N[r].y*V.k;move();}}}else move();banners();$('#viewName').textContent=viewName();}
+/* the card nearest the middle stays in place when card sizes change */
+function midCard(s){const z=size(),x=(z.w/2-V.x)/V.k,y=(z.h/2-V.y)/V.k;let b=null,m=1e18;for(const[i,n]of Object.entries(s.N)){const d=(n.x+n.w/2-x)**2+(n.y+n.h/2-y)**2;if(d<m){m=d;b=i;}}return b;}
 function bgPattern(b,t){const s={dots:`<circle cx="12" cy="12" r="1.3" fill="${t.dot}"/>`,grid:`<path d="M24 0V24H0" fill="none" stroke="${t.dot}" stroke-width="1"/>`,kolam:`<g fill="none" stroke="${t.dot}" stroke-width="1.2"><path d="M24 4c7 0 7 13 0 20-7-7-7-20 0-20zM24 44c-7 0-7-13 0-20 7 7 7 20 0 20zM4 24c0-7 13-7 20 0-7 7-20 7-20 0zM44 24c0 7-13 7-20 0 7-7 20-7 20 0z"/></g><circle cx="0" cy="0" r="2" fill="${t.dot}"/><circle cx="48" cy="0" r="2" fill="${t.dot}"/><circle cx="0" cy="48" r="2" fill="${t.dot}"/><circle cx="48" cy="48" r="2" fill="${t.dot}"/>`}[b];const n=b==='kolam'?48:24;return s?`<pattern id="bgp" width="${n}" height="${n}" patternUnits="userSpaceOnUse">${s}</pattern>`:'';}
 function move(){const w=$('#world');if(!w)return;w.setAttribute('transform',`translate(${V.x} ${V.y}) scale(${V.k})`);$('#bgp')?.setAttribute('patternTransform',`translate(${V.x} ${V.y}) scale(${Math.max(.5,V.k)})`);$('#zp').textContent=Math.round(V.k*100)+'%';mini();}
 function size(){const r=$('#cv').getBoundingClientRect();return{w:r.width||1,h:r.height||1};}
-function fit(){const s=V.sc,z=size();if(!s)return;const m=desk()?40:16,top=64;V.k=clamp(Math.min((z.w-2*m)/s.W,(z.h-top-m-50)/s.H),.03,1.1);V.x=(z.w-s.W*V.k)/2;V.y=top+Math.max(0,(z.h-top-60-s.H*V.k)/2);move();}
-function zoomAt(f,x,y){const z=size();x??=z.w/2;y??=z.h/2;const k=clamp(V.k*f,.03,4),r=k/V.k;V.x=x-(x-V.x)*r;V.y=y-(y-V.y)*r;V.k=k;move();}
-function goTo(id,k){const n=V.sc?.N[id];if(!n)return false;const z=size();V.k=k||Math.max(V.k,desk()?.75:.7);V.x=z.w/2-(n.x+n.w/2)*V.k;V.y=z.h/2-(n.y+n.h/2)*V.k;move();return true;}
+function fit(){const s=V.sc,z=size();if(!s)return;const m=desk()?40:16,top=64;V.k=clamp(Math.min((z.w-2*m)/s.W,(z.h-top-m-50)/s.H),.03,1.1);V.x=(z.w-s.W*V.k)/2;V.y=top+Math.max(0,(z.h-top-60-s.H*V.k)/2);move();V.fitted=true;}
+function zoomAt(f,x,y){V.fitted=false;const z=size();x??=z.w/2;y??=z.h/2;const k=clamp(V.k*f,.03,4),r=k/V.k;V.x=x-(x-V.x)*r;V.y=y-(y-V.y)*r;V.k=k;move();}
+function goTo(id,k){const n=V.sc?.N[id];if(!n)return false;V.fitted=false;const z=size();V.k=k||Math.max(V.k,desk()?.75:.7);V.x=z.w/2-(n.x+n.w/2)*V.k;V.y=z.h/2-(n.y+n.h/2)*V.k;move();return true;}
 function showOnTree(id){const v=S.doc.view;if(v.mode==='list')v.mode='full';if(!baseIds(v).has(id)||v.mode==='fan'&&!fanScene({view:v,look:S.look}).N[id]){v.mode='full';}
  for(let n=0;n<60&&v.mode!=='fan';n++){const vis=applyClosed(baseIds(v),v);if(vis.has(id))break;const c=v.closed.find(k=>branchBelow(k).has(id))||v.up.find(k=>ancOf(k).has(id));if(c){v.closed=v.closed.filter(x=>x!==c);v.up=v.up.filter(x=>x!==c);}else{v.closed=[];v.up=[];break;}}
  S.sel=id;paint();goTo(id);side();saveSoon();}
@@ -61,7 +63,7 @@ function outline(){const v=S.doc.view,ids=baseIds(v),seen=new Set();const line=p
 function bindCanvas(){const cv=$('#cv'),ps=new Map();let moved=false,d0=0,start=null,pinch=null;
  const rel=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
  cv.addEventListener('pointerdown',e=>{if(e.button===1||e.button===0||e.pointerType!=='mouse'){ps.set(e.pointerId,rel(e));if(ps.size===1){moved=false;start=rel(e);}if(ps.size===2){const[a,b]=[...ps.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};moved=true;}}hideTip();});
- addEventListener('pointermove',e=>{if(!ps.has(e.pointerId))return;const p=rel(e),q=ps.get(e.pointerId);ps.set(e.pointerId,p);if(ps.size===1){if(!moved&&Math.hypot(p[0]-start[0],p[1]-start[1])<7)return;if(!moved){moved=true;cv.classList.add('drag');}V.x+=p[0]-q[0];V.y+=p[1]-q[1];move();}else if(ps.size===2&&pinch){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];V.x+=m[0]-pinch.m[0];V.y+=m[1]-pinch.m[1];zoomAt(d/pinch.d,m[0],m[1]);pinch={d,m};}});
+ addEventListener('pointermove',e=>{if(!ps.has(e.pointerId))return;const p=rel(e),q=ps.get(e.pointerId);ps.set(e.pointerId,p);if(ps.size===1){if(!moved&&Math.hypot(p[0]-start[0],p[1]-start[1])<7)return;if(!moved){moved=true;V.fitted=false;cv.classList.add('drag');}V.x+=p[0]-q[0];V.y+=p[1]-q[1];move();}else if(ps.size===2&&pinch){const[a,b]=[...ps.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];V.x+=m[0]-pinch.m[0];V.y+=m[1]-pinch.m[1];zoomAt(d/pinch.d,m[0],m[1]);pinch={d,m};}});
  const up=e=>{ps.delete(e.pointerId);if(ps.size<2)pinch=null;if(!ps.size)cv.classList.remove('drag');};addEventListener('pointerup',up);addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=rel(e);if(e.shiftKey){V.x-=e.deltaY||e.deltaX;move();}else zoomAt(Math.exp(-clamp(e.deltaY,-120,120)*(e.ctrlKey?.01:.0022)),x,y);},{passive:false});
  const hit=t=>({c:t.closest?.('.card'),g:t.closest?.('.tog')});
@@ -113,3 +115,16 @@ act.view=()=>{const v=S.doc.view;const l=sheet({title:'Choose view',body:`<div c
  const done=()=>{saveSoon();paint(false);side();};i.oninput=draw;draw();l.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('.p1');if(k){v.mode=k.dataset.k;if(v.mode!=='full'&&!P(v.root))v.root=S.sel||mainRoot();draw();done();}if(p){v.root=p.dataset.id;if(v.mode==='full')v.mode=kidsOf(v.root).length?'desc':'anc';S.sel=v.root;done();back();}});};
 act.closeAll=topAct(()=>{const v=S.doc.view;v.closed=[...new Set(all().filter(p=>kidsOf(p.id).length&&(p.gender==='m'||!p.spouse)).map(p=>p.id))];saveSoon();paint(false);side();});
 act.openAll=topAct(()=>{const v=S.doc.view;v.closed=[];v.up=[];saveSoon();paint(false);side();});
+
+/* ---------- quick choice of card and tooltip, on the tree ---------- */
+const presets=()=>({...S.dev.presets,...PRESETS}),sameSet=(a,b)=>{const x=new Set(a),y=new Set(b);return x.size===y.size&&[...x].every(k=>y.has(k));};
+const curPreset=()=>Object.entries(presets()).find(([,p])=>sameSet(p.card,S.look.card)&&sameSet(p.tip,S.look.tip))?.[0]||'Custom';
+/* ticks made by hand are kept as Custom, so that switching never loses them */
+function usePreset(n){const cur=curPreset();if(n===cur)return;if(cur==='Custom')S.dev.custom={card:[...S.look.card],tip:[...S.look.tip]};const p=n==='Custom'?S.dev.custom:presets()[n];if(!p)return;S.look.card=[...p.card];S.look.tip=[...p.tip];saveSoon();}
+function qcName(){const n=curPreset();$$('.qcn').forEach(e=>e.textContent=n);$$('.qcb').forEach(e=>{e.setAttribute('aria-label','Card and tooltip: '+n);e.hidden=S.tab!=='tree'||!all().length;});}
+function qcList(){const c=curPreset(),l=Object.keys(presets()).filter(n=>n===c||!S.dev.hidePre.includes(n));if(c==='Custom'||S.dev.custom)l.push('Custom');return l;}
+function qcClose(focus){const q=$('#qc');if(q.hidden)return;q.hidden=true;$$('.qcb').forEach(b=>b.setAttribute('aria-expanded','false'));if(focus)$$('.qcb').find(b=>b.offsetParent)?.focus();}
+act.qc=b=>{const q=$('#qc');if(!q.hidden)return qcClose();const c=curPreset();q.innerHTML=qcList().map(n=>`<button role="menuitemradio" aria-checked="${n===c}" data-act="qcPick" data-n="${esc(n)}">${esc(n)}</button>`).join('')+`<hr><button role="menuitem" data-act="qcEdit">${ic('edit')}Edit card and tooltip</button>`;q.hidden=false;b.setAttribute('aria-expanded','true');const r=b.getBoundingClientRect();q.style.top=r.bottom+6+'px';q.style.left=clamp(r.left,8,innerWidth-q.offsetWidth-8)+'px';hideTip();(q.querySelector('[aria-checked=true]')||q.firstChild).focus({preventScroll:true});};
+act.qcPick=b=>{usePreset(b.dataset.n);qcClose(true);paint(!V.fitted);side();};act.qcEdit=()=>{qcClose();act.cards();};
+addEventListener('pointerdown',e=>{if(!e.target.closest?.('#qc,.qcb'))qcClose();},true);addEventListener('resize',()=>qcClose());
+addEventListener('keydown',e=>{const q=$('#qc');if(q.hidden)return;if(e.key==='Escape'){e.stopPropagation();qcClose(true);}else if(e.key==='Tab')qcClose();else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const b=$$('button',q),i=b.indexOf(document.activeElement);b[(i+(e.key==='ArrowDown'?1:-1)+b.length)%b.length].focus();}},true);

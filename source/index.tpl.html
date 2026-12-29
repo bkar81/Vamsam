@@ -21,6 +21,7 @@
 <button class="hb" id="fam" data-act="fams" aria-label="Families"><span>My family</span><!--DOWN--></button>
 <div class="find" role="search"><!--SEARCH--><input id="q" type="search" autocomplete="off" placeholder="Search name, place, phone or work" aria-label="Search the family"><button class="phone" data-act="findX" aria-label="Close search" style="position:absolute;right:.4rem;top:.5rem;color:#fff;width:2.8rem;height:2.8rem"><!--X--></button><div id="found" hidden></div></div>
 <div style="margin-left:auto" class="desk"></div>
+<button class="hb qcb qcH" data-act="qc" aria-haspopup="true" aria-expanded="false" title="Card and tooltip"><span class="qcn"></span><!--DOWN--></button>
 <button class="hb phone" data-act="find" aria-label="Search"><!--SEARCH--></button>
 <button class="hb" id="undo" data-act="undo" aria-label="Undo"><!--UNDO--></button>
 <button class="hb desk" id="redo" data-act="redo" aria-label="Redo"><!--REDO--></button>
@@ -33,7 +34,7 @@
 <div id="tree" hidden>
 <div id="cv"></div>
 <div id="outline" hidden style="position:absolute;inset:0;overflow:auto;padding:4.300rem .8rem 1rem;background:var(--bg)"></div>
-<div class="float" style="left:.9rem;top:.8rem"><button class="fb" data-act="view" aria-label="Choose view"><span id="viewName">Full family</span><!--DOWN--></button></div>
+<div class="float" style="left:.9rem;top:.8rem"><button class="fb" data-act="view" aria-label="Choose view"><span id="viewName">Full family</span><!--DOWN--></button><button class="fb qcb qcF" data-act="qc" aria-haspopup="true" aria-expanded="false"><span class="qcn"></span><!--DOWN--></button></div>
 <div id="ban"></div>
 <div class="float" id="zoom" style="left:.9rem;bottom:.9rem"><div class="grp"><button class="fb desk" data-act="zout" aria-label="Zoom out">−</button><button class="fb desk" data-act="z1" id="zp" aria-label="Zoom to 100%">100%</button><button class="fb desk" data-act="zin" aria-label="Zoom in">+</button><button class="fb" data-act="fit">Fit</button></div></div>
 <button class="phone float" data-act="addNew" aria-label="Add person" style="right:1rem;bottom:1rem;width:3.700rem;height:3.700rem;border-radius:1.100rem;background:var(--btn);color:var(--btnT);justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.28)"><!--PLUS--></button>
@@ -44,7 +45,7 @@
 </main>
 <aside id="side" hidden aria-label="Chosen person"></aside>
 </div>
-<div id="layers"></div><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<div id="qc" role="menu" aria-label="Card and tooltip" hidden></div><div id="layers"></div><div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script>
 /*JS*/
 </script>
