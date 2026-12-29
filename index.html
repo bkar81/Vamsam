@@ -114,7 +114,7 @@ a.b{text-decoration:none}
 <script>
 'use strict';
 /* Vamsam - family tree app. (c) BYK. All Rights Reserved. */
-const VERSION='1.2.1';
+const VERSION='1.2.2';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(p='p')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -172,6 +172,12 @@ function mix(a,b,k){const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v+
 
 function newDoc(name,setId){return{app:'vamsam',v:1,id:uid('t'),name,people:{},trad:true,fields:[],sets:{},setId:setId||'brahmin',pairs:{},view:{mode:'full',root:null,gens:0,as:null,closed:[],up:[]},made:Date.now(),changed:Date.now()};}
 function newPerson(o){return Object.assign({id:uid(),name:'',gender:'m',father:null,mother:null,spouse:null,order:0,born:null,died:null,dead:false,wed:null,photos:[],events:[],custom:{}},o);}
+/* The first versions used plain words as IDs for the sample people. Give them IDs like everyone else.
+   The new ID comes from the family's own ID, so every copy of the same family gets the same one. */
+const PLAIN=['murugan','valli','kumar','revathi','selvam','lakshmi','kamala','raghavan','divya','arun','priya','meena','suresh','nila','kavin'];
+function realIds(d){const m={};for(const o of PLAIN)if(d.people[o]){let a=2166136261,b=5381;for(const c of d.id+'/'+o){a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;b=(Math.imul(b,33)+c.charCodeAt(0))>>>0;}m[o]='p'+(a.toString(36).padStart(7,'0')+b.toString(36).padStart(7,'0')).slice(0,14);}
+ if(!Object.keys(m).length)return d;const n=x=>m[x]||x,out={};for(const[id,p]of Object.entries(d.people)){p.id=n(id);for(const k of['father','mother','spouse'])p[k]=p[k]&&n(p[k]);out[p.id]=p;}d.people=out;
+ d.pairs=Object.fromEntries(Object.entries(d.pairs).map(([k,v])=>[k.split('>').map(n).join('>'),v]));const v=d.view;v.root=v.root&&n(v.root);v.as=v.as&&n(v.as);v.closed=v.closed.map(n);v.up=v.up.map(n);return d;}
 function fixDoc(d){ // make anything loaded safe to use
  const b=newDoc(d.name||'My family');d=Object.assign(b,d);d.view=Object.assign(newDoc('').view,d.view||{});
  for(const k of['fields'])if(!Array.isArray(d[k]))d[k]=[];for(const k of['sets','pairs','people'])if(!d[k]||typeof d[k]!=='object')d[k]={};
@@ -183,7 +189,7 @@ function fixDoc(d){ // make anything loaded safe to use
  // cut any loop where someone is their own ancestor
  const st={};const walk=id=>{st[id]=1;for(const k of['father','mother']){const q=out[id][k];if(!q)continue;if(st[q]===1)out[id][k]=null;else if(!st[q])walk(q);}st[id]=2;};
  for(const id in out)if(!st[id])walk(id);
- d.people=out;for(const k of['root','as'])if(d.view[k]&&!out[d.view[k]])d.view[k]=null;return d;}
+ d.people=out;for(const k of['root','as'])if(d.view[k]&&!out[d.view[k]])d.view[k]=null;return realIds(d);}
 
 /* ---------- dates ---------- */
 /* time of birth is kept as 24-hour HH:MM and shown with AM or PM */
@@ -947,8 +953,8 @@ function sampleDoc(){const d=newDoc('Murugan family (sample)');const A=(id,name,
 act.sample=async()=>{if(layers.length)await back(layers.length);const e=!all().length?S.doc.id:null;await makeDoc(sampleDoc());if(e){S.trees=S.trees.filter(t=>t.id!==e);await DB.del('docs',e);await saveSet();}refresh();};
 
 /* ---------- start ---------- */
-async function makeDoc(d){if(S.doc&&all().length)await saveNow();S.trees.push({id:d.id,name:d.name,n:Object.keys(d.people).length});await DB.set('docs',d.id,d);await openDoc(d.id,d);}
-async function openDoc(id,d){if(saveT)await saveNow();d=d||await DB.get('docs',id);S.doc=fixDoc(d||newDoc('My family'));if(!S.trees.some(t=>t.id===S.doc.id))S.trees.push({id:S.doc.id,name:S.doc.name});S.undo=[];S.redo=[];S.sel=null;S.hits=[];S.pair=null;S.relFrom=null;V.path=null;V.sc=null;bump();await Promise.all(all().flatMap(p=>p.photos.slice(0,40).map(async x=>{if(!S.thumbs[x.id]){const t=await DB.get('thumbs',x.id);if(t)S.thumbs[x.id]=t;}})));await saveSet();refresh();}
+async function makeDoc(d){if(S.doc&&all().length)await saveNow();S.trees.push({id:d.id,name:d.name,n:Object.keys(d.people).length});d=fixDoc(d);await DB.set('docs',d.id,d);await openDoc(d.id,d);}
+async function openDoc(id,d){if(saveT)await saveNow();d=d||await DB.get('docs',id);const plain=d&&PLAIN.some(k=>d.people?.[k]);S.doc=fixDoc(d||newDoc('My family'));if(plain)try{await DB.set('docs',S.doc.id,clone(S.doc));}catch(e){}if(!S.trees.some(t=>t.id===S.doc.id))S.trees.push({id:S.doc.id,name:S.doc.name});S.undo=[];S.redo=[];S.sel=null;S.hits=[];S.pair=null;S.relFrom=null;V.path=null;V.sc=null;bump();await Promise.all(all().flatMap(p=>p.photos.slice(0,40).map(async x=>{if(!S.thumbs[x.id]){const t=await DB.get('thumbs',x.id);if(t)S.thumbs[x.id]=t;}})));await saveSet();refresh();}
 act.tab=async b=>{const t=b.dataset.t;if(t===S.tab)return;if(layers.length)await back(layers.length);if(t==='tree')return back();const was=S.tab;S.tab=t;if(was==='tree')history.pushState({d:1},'');refresh();$('#page').scrollTop=0;};
 function refresh(){const t=S.tab,tree=t==='tree';$$('#nav button').forEach(b=>{const on=b.dataset.t===t||(t==='stats'&&!desk()&&b.dataset.t==='more');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});$('#fam span').textContent=S.doc.name;const pg=$('#page');pg.hidden=tree;$('#undo').disabled=!S.undo.length;$('#redo').disabled=!S.redo.length;if(tree)paint();else{qcName();const y=pg.scrollTop;pg.innerHTML=PAGE[t]();pg.scrollTop=y;if(t==='people')peopleList();$('#tree').hidden=true;$('#hello').hidden=true;}side();}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&b.dataset.act){const f=act[b.dataset.act];if(f&&!b.disabled)Promise.resolve(f(b,e)).catch(x=>{console.error(x);toast('Something went wrong. Your saved data is safe.','bad');});}if(!e.target.closest('.find')&&!e.target.closest('[data-act=find]'))$('#found').hidden=true;});

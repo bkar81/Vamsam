@@ -1,6 +1,6 @@
 'use strict';
 /* Vamsam - family tree app. (c) BYK. All Rights Reserved. */
-const VERSION='1.2.1';
+const VERSION='1.2.2';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(p='p')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -58,6 +58,12 @@ function mix(a,b,k){const x=rgb(a),y=rgb(b);return'#'+x.map((v,i)=>Math.round(v+
 
 function newDoc(name,setId){return{app:'vamsam',v:1,id:uid('t'),name,people:{},trad:true,fields:[],sets:{},setId:setId||'brahmin',pairs:{},view:{mode:'full',root:null,gens:0,as:null,closed:[],up:[]},made:Date.now(),changed:Date.now()};}
 function newPerson(o){return Object.assign({id:uid(),name:'',gender:'m',father:null,mother:null,spouse:null,order:0,born:null,died:null,dead:false,wed:null,photos:[],events:[],custom:{}},o);}
+/* The first versions used plain words as IDs for the sample people. Give them IDs like everyone else.
+   The new ID comes from the family's own ID, so every copy of the same family gets the same one. */
+const PLAIN=['murugan','valli','kumar','revathi','selvam','lakshmi','kamala','raghavan','divya','arun','priya','meena','suresh','nila','kavin'];
+function realIds(d){const m={};for(const o of PLAIN)if(d.people[o]){let a=2166136261,b=5381;for(const c of d.id+'/'+o){a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;b=(Math.imul(b,33)+c.charCodeAt(0))>>>0;}m[o]='p'+(a.toString(36).padStart(7,'0')+b.toString(36).padStart(7,'0')).slice(0,14);}
+ if(!Object.keys(m).length)return d;const n=x=>m[x]||x,out={};for(const[id,p]of Object.entries(d.people)){p.id=n(id);for(const k of['father','mother','spouse'])p[k]=p[k]&&n(p[k]);out[p.id]=p;}d.people=out;
+ d.pairs=Object.fromEntries(Object.entries(d.pairs).map(([k,v])=>[k.split('>').map(n).join('>'),v]));const v=d.view;v.root=v.root&&n(v.root);v.as=v.as&&n(v.as);v.closed=v.closed.map(n);v.up=v.up.map(n);return d;}
 function fixDoc(d){ // make anything loaded safe to use
  const b=newDoc(d.name||'My family');d=Object.assign(b,d);d.view=Object.assign(newDoc('').view,d.view||{});
  for(const k of['fields'])if(!Array.isArray(d[k]))d[k]=[];for(const k of['sets','pairs','people'])if(!d[k]||typeof d[k]!=='object')d[k]={};
@@ -69,7 +75,7 @@ function fixDoc(d){ // make anything loaded safe to use
  // cut any loop where someone is their own ancestor
  const st={};const walk=id=>{st[id]=1;for(const k of['father','mother']){const q=out[id][k];if(!q)continue;if(st[q]===1)out[id][k]=null;else if(!st[q])walk(q);}st[id]=2;};
  for(const id in out)if(!st[id])walk(id);
- d.people=out;for(const k of['root','as'])if(d.view[k]&&!out[d.view[k]])d.view[k]=null;return d;}
+ d.people=out;for(const k of['root','as'])if(d.view[k]&&!out[d.view[k]])d.view[k]=null;return realIds(d);}
 
 /* ---------- dates ---------- */
 /* time of birth is kept as 24-hour HH:MM and shown with AM or PM */
