@@ -1,6 +1,6 @@
 'use strict';
 /* Vamsam - family tree app. (c) BYK. All Rights Reserved. */
-const VERSION='1.3.1';
+const VERSION='1.4.0';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=(p='p')=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -13,8 +13,8 @@ const MONTH=['January','February','March','April','May','June','July','August','
 /* ---------- details a person can have ---------- */
 const FIELDS=[
  ['photo','Photo','Basic'],['name','Name','Basic'],['tamil','Name in local language','Basic'],['nick','Nickname','Basic'],['maiden','Maiden name','Basic'],
- ['gender','Gender','Basic'],['years','Life years','Basic'],['born','Born','Life'],['btime','Time of birth','Life'],['bplace','Birth place','Life'],['age','Age','Life'],
- ['died','Passed away','Life'],['dplace','Place of passing','Life'],['anniv','Anniversary','Life'],['wplace','Wedding place','Life'],
+ ['gender','Gender','Basic'],['years','Life years','Basic'],['born','Born','Life'],['died','Departed','Life'],['btime','Time of birth','Life'],['bplace','Birth place','Life'],['age','Age','Life'],
+ ['dplace','Departed at','Life'],['anniv','Anniversary','Life'],['wplace','Wedding place','Life'],
  ['star','Star','Tradition'],['rasi','Rasi','Tradition'],['tithi','Tithi','Tradition'],['goth','Gothram','Tradition'],['sharma','Sharma','Tradition'],['kula','Kuladeivam','Tradition'],['native','Native place','Tradition'],
  ['lives','Lives in','Contact'],['phone','Phone','Contact'],['phone2','WhatsApp','Contact'],['email','Email','Contact'],['addr','Address','Contact'],
  ['blood','Blood group','More'],['health','Health notes','More'],['edu','Education','More'],['work','Work','More'],['hobby','Interests','More'],
@@ -27,10 +27,10 @@ const BLOODS=['A+','A-','B+','B-','O+','O-','AB+','AB-','A1+','A1-','A1B+','A1B-
 
 /* ---------- settings ---------- */
 const PRESETS={
- Small:{card:['photo','name','tamil','years'],tip:['born','age','anniv','star','rasi','native','lives','phone','work','spouse','kids']},
+ Small:{card:['photo','name','tamil','years'],tip:['born','died','age','anniv','star','rasi','native','lives','phone','work','spouse','kids']},
  Standard:{card:['photo','name','tamil','gender','born','age','died','star','rasi','tithi','native','lives','phone','blood'],tip:['btime','bplace','anniv','goth','sharma','kula','work','edu','spouse','kids','notes']},
  Horoscope:{card:['photo','name','tamil','gender','born','btime','bplace','star','rasi','tithi','goth','sharma','kula'],tip:['age','died','native','lives','phone','spouse']},
- Contact:{card:['photo','name','tamil','lives','phone','phone2','email','addr','blood'],tip:['born','age','work','spouse','kids']},
+ Contact:{card:['photo','name','tamil','lives','phone','phone2','email','addr','blood'],tip:['born','died','age','work','spouse','kids']},
  Everything:{card:FIELDS.map(f=>f.k).filter(k=>!['rel','years'].includes(k)),tip:[]}
 };
 const THEMES={
@@ -43,7 +43,7 @@ const THEMES={
  Plain:{head:'#222222',head2:'#3A3A3A',acc:'#222222',soft:'#E9E9E9',btn:'#222222',btnT:'#FFFFFF',bg:'#F6F6F6',panel:'#FFFFFF',ink:'#111111',dim:'#555555',edge:'#CFCFCF',cv:'#FFFFFF',dot:'#E4E4E4',m:['#FFFFFF','#333333','#E9E9E9'],f:['#FFFFFF','#333333','#E9E9E9'],l:['#F1F1F1','#888888','#DADADA'],line:'#444444',hi:'#000000',cInk:'#111111',cDim:'#4A4A4A'}
 };
 const LOOK={theme:'Banyan',card:PRESETS.Standard.card,tip:PRESETS.Standard.tip,shape:'soft',layout:'auto',cols:'auto',width:270,font:14,photo:66,photoShape:'circle',border:1.5,shadow:true,labels:true,
- garland:true,grey:true,gender:true,face:true,line:'round',lineW:2,rel:'always',chip:true,dir:'v',gapSib:28,gapFam:56,gapRow:26,bg:'dots',date:'D MMM YYYY',order:'auto',minimap:true,tooltip:true,colors:{}};
+ garland:true,grey:true,gender:true,face:true,line:'round',lineW:2,rel:'always',chip:true,dir:'v',gapSib:28,gapFam:56,gapRow:26,bg:'dots',date:'D MMM YYYY',dow:true,order:'auto',minimap:true,tooltip:true,colors:{}};
 const TRAD=new Set(['star','rasi','tithi','goth','sharma','kula']);
 const DEVICE={cc:'91',text:100,pageZoom:false,pin:null,privAlways:false,remind:true,lastBackup:0,edits:0,presets:{},looks:{},custom:null,hidePre:[]};
 
@@ -82,9 +82,10 @@ function fixDoc(d){ // make anything loaded safe to use
 function okTime(s){const m=/^\s*(\d{1,2})[:.](\d{2})(?::\d{2})?\s*([ap])?\.?\s*m?/i.exec(s||'');if(!m)return'';let h=+m[1];if(m[3]){h%=12;if(/p/i.test(m[3]))h+=12;}return h<24&&+m[2]<60?String(h).padStart(2,'0')+':'+m[2]:'';}
 const fmtTime=s=>{const t=okTime(s);if(!t)return'';const h=+t.slice(0,2);return(h%12||12)+t.slice(2)+(h<12?' AM':' PM');};
 function okDate(x){if(!x||typeof x!=='object')return null;const y=+x.y||null,m=+x.m||null,d=+x.d||null;if(!y&&!m)return null;return{y,m:m>=1&&m<=12?m:null,d:m&&d>=1&&d<=31?d:null,a:!!x.a};}
+function dayOf(x){const t=new Date(2000,0,1);t.setFullYear(x.y,x.m-1,x.d);return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getDay()];}
 function fmtDate(x,f=S.look.date){if(!x)return'';const{y,m,d}=x;let s;const p2=n=>String(n).padStart(2,'0');
  if(y&&m&&d)s=f.replace(/YYYY|MMMM|MMM|MM|DD|D/g,t=>({YYYY:y,MMMM:MONTH[m-1],MMM:MON[m-1],MM:p2(m),DD:p2(d),D:d}[t]));
- else if(m&&d)s=d+' '+MON[m-1];else if(y&&m)s=MON[m-1]+' '+y;else if(m)s=MONTH[m-1];else s=String(y);return(x.a?'About ':'')+s;}
+ else if(m&&d)s=d+' '+MON[m-1];else if(y&&m)s=MON[m-1]+' '+y;else if(m)s=MONTH[m-1];else s=String(y);if(y&&m&&d&&!x.a&&S.look.dow!==false)s=dayOf(x)+', '+s;return(x.a?'About ':'')+s;}
 function cmpDate(a,b){if(!a||!b||!a.y||!b.y)return null;if(a.y!==b.y)return a.y-b.y;if(a.m&&b.m&&a.m!==b.m)return a.m-b.m;if(a.m&&b.m&&a.d&&b.d&&a.d!==b.d)return a.d-b.d;return a.m&&b.m&&a.d&&b.d?0:null;}
 function yearsBetween(a,b){if(!a||!b||!a.y||!b.y)return null;let n=b.y-a.y;if(a.m&&b.m&&(b.m<a.m||(b.m===a.m&&a.d&&b.d&&b.d<a.d)))n--;return n;}
 const today=()=>{const n=new Date();return{y:n.getFullYear(),m:n.getMonth()+1,d:n.getDate()};};
@@ -113,7 +114,7 @@ const PRIVATE=new Set(['born','btime','years','age','phone','phone2','email','ad
 function val(p,k,o={}){if(o.priv&&!p.dead&&PRIVATE.has(k))return'';
  switch(k){case'photo':return'';case'gender':return p.gender==='f'?'Female':'Male';case'born':return fmtDate(p.born);case'btime':return fmtTime(p.btime);case'age':return ageText(p);
  case'died':return p.dead?(fmtDate(p.died)||'Yes'):'';
- case'years':{const b=p.born?.y,d=p.died?.y;return p.dead?(b||d?`${b||'?'} – ${d||'?'}`:'Passed away'):(b?String(b):'');}
+ case'years':{const b=p.born?.y,d=p.died?.y;return p.dead?(b||d?`${b||'?'} – ${d||'?'}`:'Departed'):(b?String(b):'');}
  case'anniv':return p.spouse?fmtDate(p.wed):'';case'wplace':return p.spouse?p.wplace||'':'';
  case'father':case'mother':case'spouse':return P(p[k])?.name||'';case'kids':{const n=kidsOf(p.id).length;return n?String(n):'';}
  case'rel':{const v=o.as||S.doc.view.as;return v&&P(v)&&v!==p.id?relShort(v,p.id):'';}
