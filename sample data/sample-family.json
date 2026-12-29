@@ -2,8 +2,8 @@
  "app": "vamsam",
  "kind": "backup",
  "v": 1,
- "made": "2026-12-28T22:59:44.356Z",
- "cur": "tmy7vqgkkc70vv",
+ "made": "2026-12-29T00:27:38.417Z",
+ "cur": "tmy7yvnyeitl8v",
  "look": {
   "theme": "Banyan",
   "card": [
@@ -16,15 +16,18 @@
    "died",
    "star",
    "rasi",
+   "tithi",
    "native",
    "lives",
    "phone",
    "blood"
   ],
   "tip": [
+   "btime",
    "bplace",
    "anniv",
    "goth",
+   "sharma",
    "kula",
    "work",
    "edu",
@@ -67,7 +70,7 @@
   {
    "app": "vamsam",
    "v": 1,
-   "id": "tmy7vqgkkc70vv",
+   "id": "tmy7yvnyeitl8v",
    "name": "Murugan family (sample)",
    "people": {
     "murugan": {
@@ -120,7 +123,8 @@
      "nick": "Periyavar",
      "notes": "Built the family house",
      "tithi": "Karthigai, Krishna Dasami",
-     "story": "Murugan farmed the family land all his life and built the house where all his children were born."
+     "story": "Murugan farmed the family land all his life and built the house where all his children were born.",
+     "btime": ""
     },
     "valli": {
      "id": "valli",
@@ -158,7 +162,8 @@
      "bplace": "Devakottai",
      "star": "Visakam",
      "rasi": "Thulam",
-     "work": "Homemaker"
+     "work": "Homemaker",
+     "btime": ""
     },
     "kumar": {
      "id": "kumar",
@@ -195,7 +200,8 @@
      "phone": "98765 00001",
      "blood": "B+",
      "work": "Retired teacher",
-     "edu": "M.A."
+     "edu": "M.A.",
+     "btime": ""
     },
     "revathi": {
      "id": "revathi",
@@ -231,7 +237,8 @@
      "lives": "Madurai",
      "phone": "98765 00007",
      "blood": "O+",
-     "work": "Tailor"
+     "work": "Tailor",
+     "btime": ""
     },
     "selvam": {
      "id": "selvam",
@@ -268,7 +275,8 @@
      "phone": "98765 00002",
      "blood": "O+",
      "work": "Bank manager",
-     "edu": "B.Com."
+     "edu": "B.Com.",
+     "btime": ""
     },
     "lakshmi": {
      "id": "lakshmi",
@@ -304,7 +312,8 @@
      "lives": "Trichy",
      "phone": "98765 00003",
      "blood": "A+",
-     "work": "Nurse"
+     "work": "Nurse",
+     "btime": ""
     },
     "kamala": {
      "id": "kamala",
@@ -343,7 +352,8 @@
      "work": "Music teacher",
      "edu": "B.A. Music",
      "nick": "Kamu",
-     "hobby": "Veena"
+     "hobby": "Veena",
+     "btime": ""
     },
     "raghavan": {
      "id": "raghavan",
@@ -379,7 +389,9 @@
      "lives": "Chennai",
      "phone": "98765 00008",
      "blood": "B+",
-     "work": "Engineer"
+     "work": "Engineer",
+     "sharma": "Raghava Sharma",
+     "btime": ""
     },
     "divya": {
      "id": "divya",
@@ -410,7 +422,8 @@
      "lives": "Coimbatore",
      "phone": "98765 00009",
      "blood": "B+",
-     "work": "Doctor"
+     "work": "Doctor",
+     "btime": ""
     },
     "arun": {
      "id": "arun",
@@ -447,7 +460,8 @@
      "phone": "98765 00005",
      "blood": "O+",
      "work": "Data analyst",
-     "edu": "B.E."
+     "edu": "B.E.",
+     "btime": "06:42"
     },
     "priya": {
      "id": "priya",
@@ -478,7 +492,8 @@
      "lives": "Dubai",
      "phone": "98765 00010",
      "blood": "A+",
-     "work": "Designer"
+     "work": "Designer",
+     "btime": ""
     },
     "meena": {
      "id": "meena",
@@ -514,7 +529,8 @@
      "lives": "Chennai",
      "phone": "98765 00006",
      "blood": "O+",
-     "work": "Architect"
+     "work": "Architect",
+     "btime": ""
     },
     "suresh": {
      "id": "suresh",
@@ -545,7 +561,8 @@
      "lives": "London",
      "phone": "98765 00011",
      "blood": "B+",
-     "work": "Chef"
+     "work": "Chef",
+     "btime": ""
     },
     "nila": {
      "id": "nila",
@@ -575,7 +592,8 @@
      "rasi": "Simmam",
      "lives": "Chennai",
      "blood": "O+",
-     "work": "Student"
+     "work": "Student",
+     "btime": ""
     },
     "kavin": {
      "id": "kavin",
@@ -605,9 +623,11 @@
      "rasi": "Kumbam",
      "lives": "Chennai",
      "blood": "O+",
-     "work": "Student"
+     "work": "Student",
+     "btime": ""
     }
    },
+   "trad": true,
    "fields": [],
    "sets": {},
    "setId": "brahmin",
@@ -620,8 +640,8 @@
     "closed": [],
     "up": []
    },
-   "made": 1798498775396,
-   "changed": 1798498775396
+   "made": 1798504057094,
+   "changed": 1798504057094
   }
  ],
  "thumbs": {},

@@ -6,12 +6,12 @@ A private family tree app that works fully offline. One HTML file, no account, n
 
 ## What it does
 - **Everyone appears once**, even when relatives marry each other. A gold line shows how the couple is related.
-- **Full details for each person**: photos, Tamil name, dates, star, rasi, gothram, kuladeivam, contacts, work, life events, story, and your own details.
+- **Full details for each person**: photos, name in local language, dates, time of birth, star, rasi, gothram, sharma, kuladeivam, contacts, work, life events, story, and your own details.
 - **You choose what shows** on the card and in the tooltip.
 - **Views**: full family, descendants, ancestors, both sides, fan chart and list. Any branch can be closed or opened.
-- **Relation finder**: what two people call each other, in Tamil and English letters. Words can be changed, with Tamil Brahmin and general lists built in.
+- **Relation finder**: what two people call each other, in your own words. Every word can be changed, with Tamil Brahmin, Tamil and English lists built in.
 - **Dates**: birthdays, wedding days, remembrance days and a timeline.
-- **Export**: PNG, JPG, SVG, PDF, poster of many pages, family book, CSV and GEDCOM.
+- **Export**: PNG, JPG, SVG, PDF, poster of many pages, family book, JSON, CSV and GEDCOM.
 - **Backup, and merge** with a relative's file after comparing the differences.
 
 ## Put it online

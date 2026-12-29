@@ -1,18 +1,18 @@
 0 HEAD
 1 SOUR Vamsam
-2 VERS 1.0.0
+2 VERS 1.1.0
 1 GEDC
 2 VERS 5.5.1
 2 FORM LINEAGE-LINKED
 1 CHAR UTF-8
 1 SUBM @S1@
 0 @S1@ SUBM
-1 NAME Murugan family (sample)
+1 NAME n
 0 @I1@ INDI
 1 NAME Murugan Velu
 2 NICK Periyavar
 1 NAME முருகன் வேலு
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 14 JAN 1932
@@ -30,17 +30,15 @@
 2 TYPE Native place
 1 FACT B+
 2 TYPE Blood group
-1 EVEN
-2 TYPE Built the family house
-2 DATE 1961
-2 PLAC Karaikudi
+1 FACT Karthigai, Krishna Dasami
+2 TYPE Tithi
 1 NOTE Built the family house
 2 CONT Murugan farmed the family land all his life and built the house where all his children were born.
 1 FAMS @F1@
 0 @I2@ INDI
 1 NAME Valli Murugan
 1 NAME வள்ளி முருகன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 2 JUN 1938
@@ -60,7 +58,7 @@
 0 @I3@ INDI
 1 NAME Kumar Murugan
 1 NAME குமார் முருகன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 9 MAR 1957
@@ -85,7 +83,7 @@
 0 @I4@ INDI
 1 NAME Revathi Kumar
 1 NAME ரேவதி குமார்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 21 OCT 1961
@@ -108,7 +106,7 @@
 0 @I5@ INDI
 1 NAME Selvam Murugan
 1 NAME செல்வம் முருகன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 5 AUG 1960
@@ -133,7 +131,7 @@
 0 @I6@ INDI
 1 NAME Lakshmi Selvam
 1 NAME லட்சுமி செல்வம்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 30 NOV 1964
@@ -157,7 +155,7 @@
 1 NAME Kamala Raghavan
 2 NICK Kamu
 1 NAME கமலா ராகவன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 17 FEB 1963
@@ -177,12 +175,14 @@
 2 TYPE Native place
 1 FACT O+
 2 TYPE Blood group
+1 FACT Veena
+2 TYPE Interests
 1 FAMC @F1@
 1 FAMS @F4@
 0 @I8@ INDI
 1 NAME Raghavan Iyyappan
 1 NAME ராகவன் ஐயப்பன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 1 SEP 1958
@@ -201,11 +201,13 @@
 2 TYPE Native place
 1 FACT B+
 2 TYPE Blood group
+1 FACT Raghava Sharma
+2 TYPE Sharma
 1 FAMS @F4@
 0 @I9@ INDI
 1 NAME Divya Kumar
 1 NAME திவ்யா குமார்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 12 JUL 1986
@@ -228,7 +230,7 @@
 0 @I10@ INDI
 1 NAME Arun Selvam
 1 NAME அருண் செல்வம்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 23 APR 1985
@@ -248,12 +250,14 @@
 2 TYPE Native place
 1 FACT O+
 2 TYPE Blood group
+1 FACT 06:42
+2 TYPE Time of birth
 1 FAMC @F3@
 1 FAMS @F5@
 0 @I11@ INDI
 1 NAME Priya Selvam
 1 NAME பிரியா செல்வம்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 3 MAY 1989
@@ -276,7 +280,7 @@
 0 @I12@ INDI
 1 NAME Meena Arun
 1 NAME மீனா அருண்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 8 DEC 1988
@@ -300,7 +304,7 @@
 0 @I13@ INDI
 1 NAME Suresh Raghavan
 1 NAME சுரேஷ் ராகவன்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 19 JUN 1991
@@ -323,7 +327,7 @@
 0 @I14@ INDI
 1 NAME Nila Arun
 1 NAME நிலா அருண்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX F
 1 BIRT
 2 DATE 11 MAR 2014
@@ -345,7 +349,7 @@
 0 @I15@ INDI
 1 NAME Kavin Arun
 1 NAME கவின் அருண்
-2 TYPE Tamil
+2 TYPE Local language
 1 SEX M
 1 BIRT
 2 DATE 27 AUG 2018
